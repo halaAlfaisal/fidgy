@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff5b8" />
+      <stop offset="100%" stop-color="#ffe98c" />
+    </linearGradient>
+    <linearGradient id="bodyShade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="rgba(0,0,0,0)" />
+      <stop offset="100%" stop-color="rgba(0,0,0,0.06)" />
+    </linearGradient>
+  </defs>
+
+  <!-- macOS-style rounded background -->
+  <rect width="1024" height="1024" rx="220" ry="220" fill="url(#bg)" />
+
+  <!-- Fidgy, centered, scaled from the source 110x130 viewBox -->
+  <g transform="translate(155 95) scale(6.5)">
+    <!-- antenna -->
+    <line x1="55" y1="6" x2="55" y2="20" stroke="#cfd5dd" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="55" cy="6" r="3.5" fill="#5cd6c0" />
+
+    <!-- shadow -->
+    <ellipse cx="55" cy="125" rx="32" ry="3.5" fill="rgba(40,50,80,0.14)" />
+
+    <!-- body -->
+    <rect x="14" y="22" width="82" height="92" rx="18" ry="18" fill="#fefefe" stroke="#d8dde4" stroke-width="2" />
+    <rect x="14" y="22" width="82" height="92" rx="18" ry="18" fill="url(#bodyShade)" />
+
+    <!-- face screen -->
+    <rect x="22" y="42" width="66" height="44" rx="10" ry="10" fill="#1f2330" />
+
+    <!-- eyes (big circles, darker teal) -->
+    <circle cx="40" cy="64" r="7" fill="#4ec8b0" />
+    <circle cx="70" cy="64" r="7" fill="#4ec8b0" />
+    <!-- creamy yellow pupils -->
+    <circle cx="42" cy="63" r="2.2" fill="#ffe98c" />
+    <circle cx="72" cy="63" r="2.2" fill="#ffe98c" />
+
+    <!-- chest light -->
+    <circle cx="55" cy="100" r="4" fill="#5cd6c0" />
+  </g>
+</svg>
