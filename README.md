@@ -22,10 +22,15 @@ It's open source. It's MIT-licensed. Go wild.
 
 ### 🟢 The easy way (most people)
 
-1. Grab **`Fidgy.app`** from the [latest release](../../releases/latest).
-2. Drag it to **Applications**.
-3. Launch from Spotlight (`⌘ + Space` → type "fidgy") or double-click in Finder.
-4. Wire him up to Claude Code (one command):
+1. Grab **`Fidgy.app.zip`** from the [latest release](../../releases/latest).
+2. Unzip → drag **Fidgy.app** to **Applications**.
+3. **Important first launch:** macOS will say *"Fidgy is damaged and can't be opened"* because the app isn't signed by Apple ($99/yr developer account, no thanks). Open Terminal and run:
+   ```bash
+   xattr -cr /Applications/Fidgy.app
+   ```
+   This removes the quarantine attribute that browsers add to downloaded apps. You only need to do this once.
+4. Launch from Spotlight (`⌘ + Space` → type "fidgy") or double-click in Finder.
+5. Wire him up to Claude Code (one command):
    ```bash
    git clone https://github.com/halaAlfaisal/fidgy.git
    bash fidgy/hooks/install.sh
