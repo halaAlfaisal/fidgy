@@ -4,8 +4,8 @@
   import { play } from "../sfx";
 
   type Style = "polygons" | "circle";
-  // random pick on entry
-  let style = $state<Style>(Math.random() < 0.5 ? "polygons" : "circle");
+  // polygons is the default — circle is opt-in via the toggle
+  let style = $state<Style>("polygons");
 
   function pick(s: Style) {
     if (s === style) return;

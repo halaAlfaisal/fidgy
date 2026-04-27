@@ -12,7 +12,7 @@ chmod +x "$SCRIPT"
 mkdir -p "$HOME/.claude"
 [ -f "$SETTINGS" ] || echo '{}' > "$SETTINGS"
 
-if grep -q "sideQuests/hooks/notify.sh" "$SETTINGS" 2>/dev/null; then
+if grep -qE "fidgy/hooks/notify\.sh|sideQuests/hooks/notify\.sh" "$SETTINGS" 2>/dev/null; then
   echo "✓ Fidgy hooks already in $SETTINGS"
   exit 0
 fi

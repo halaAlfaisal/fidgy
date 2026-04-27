@@ -101,8 +101,9 @@
     <line x1="55" y1="6" x2="55" y2="20" stroke="#cfd5dd" stroke-width="2.5" stroke-linecap="round" />
     <circle cx="55" cy="6" r="3.5" fill="var(--accent)" />
 
-    <!-- shadow under robot -->
-    <ellipse cx="55" cy="125" rx="32" ry="3.5" fill="rgba(40,50,80,0.12)" />
+    <!-- shadow under robot — counter-bobs to stay anchored to the ground,
+         and shrinks as Fidgy lifts off, like a real cast shadow -->
+    <ellipse class="shadow" cx="55" cy="125" rx="32" ry="3.5" fill="rgba(40,50,80,0.14)" />
 
     <!-- body (rounded box) -->
     <rect
@@ -251,6 +252,37 @@
   @keyframes hop {
     0%, 100% { transform: translateY(0) rotate(-2deg); }
     50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  /* Shadow counter-bobs: when the robot lifts (translateY(-6px) at 50%),
+     the shadow gets translateY(+6px) so it stays glued to the ground, and
+     shrinks horizontally + softens to look like a smaller cast shadow. */
+  .shadow {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: shadow-bob 3.4s ease-in-out infinite;
+  }
+  @keyframes shadow-bob {
+    0%, 100% { transform: translateY(0)   scale(1, 1);     opacity: 1;   }
+    50%      { transform: translateY(6px) scale(0.65, 0.7); opacity: 0.55; }
+  }
+
+  /* zen mode bobs higher (10px), so shadow translates 10px down */
+  .robot.zen .shadow {
+    animation: shadow-bob-zen 6.2s ease-in-out infinite;
+  }
+  @keyframes shadow-bob-zen {
+    0%, 100% { transform: translateY(2px)  scale(0.95, 0.95); opacity: 0.9; }
+    50%      { transform: translateY(10px) scale(0.6, 0.65);  opacity: 0.45; }
+  }
+
+  /* hop is faster + bigger; shadow keeps up */
+  .robot.happy .shadow {
+    animation: shadow-bob-happy 0.55s ease-in-out infinite;
+  }
+  @keyframes shadow-bob-happy {
+    0%, 100% { transform: translateY(0)    scale(0.85, 0.85); opacity: 0.9; }
+    50%      { transform: translateY(10px) scale(0.5, 0.55);  opacity: 0.4; }
   }
 
   .eyes {

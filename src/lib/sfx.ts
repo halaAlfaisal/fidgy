@@ -12,6 +12,38 @@ function ensureCtx() {
   return ctx;
 }
 
+// WKWebView (Tauri's macOS webview) is strict: AudioContext stays suspended
+// until both (a) a user gesture occurs AND (b) we play a silent buffer to
+// fully unlock the audio pipeline. Without the silent-buffer trick,
+// resume() alone doesn't make Web Audio audible in production builds.
+let unlocked = false;
+function unlock() {
+  if (unlocked) return;
+  try {
+    const c = ensureCtx();
+    if (c.state === "suspended") void c.resume();
+    // play a 1-sample silent buffer — the canonical WKWebView/iOS unlock
+    const buf = c.createBuffer(1, 1, 22050);
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.connect(c.destination);
+    src.start(0);
+    unlocked = true;
+  } catch { /* no audio support */ }
+}
+if (typeof window !== "undefined") {
+  const events: (keyof WindowEventMap)[] = ["click", "keydown", "pointerdown", "touchstart", "mousemove"];
+  const onAny = () => {
+    unlock();
+    if (unlocked) {
+      for (const ev of events) window.removeEventListener(ev, onAny, true);
+    }
+  };
+  for (const ev of events) {
+    window.addEventListener(ev, onAny, { passive: true, capture: true });
+  }
+}
+
 function tone(freq: number, dur: number, vol: number, when = 0, type: OscillatorType = "sine") {
   const c = ensureCtx();
   const t0 = c.currentTime + when;
