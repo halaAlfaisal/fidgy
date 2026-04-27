@@ -12,6 +12,8 @@
     modeMeta,
     modeOrder,
     BOT_NAME,
+    invadersBestScore,
+    dashBestScore,
     type Mode,
   } from "./lib/stores";
   import Robot from "./lib/Robot.svelte";
@@ -27,6 +29,8 @@
   import Eyes from "./lib/modes/Eyes.svelte";
   import Tidy from "./lib/modes/Tidy.svelte";
   import Ideas from "./lib/modes/Ideas.svelte";
+  import Invaders from "./lib/modes/Invaders.svelte";
+  import Dash from "./lib/modes/Dash.svelte";
 
   let showSparkles = $state(false);
   let donePulse = $state(0);
@@ -309,10 +313,21 @@
 
     <div class="clouds-grid">
       {#each modeOrder as m, i}
-        <Cloud onclick={() => pickMode(m)} tint={modeMeta[m].tint} delay={i * 90}>
+        {@const isGame = m === "invaders" || m === "dash"}
+        {@const best = m === "invaders" ? $invadersBestScore : m === "dash" ? $dashBestScore : 0}
+        <Cloud
+          onclick={() => pickMode(m)}
+          tint={modeMeta[m].tint}
+          delay={i * 90}
+          dark={isGame}
+          big={isGame}
+        >
           {#snippet children()}
             <span class="emoji">{modeMeta[m].emoji}</span>
             <span>{modeMeta[m].label}</span>
+            {#if isGame && best > 0}
+              <span class="best">best {best}</span>
+            {/if}
           {/snippet}
         </Cloud>
       {/each}
@@ -335,6 +350,8 @@
       {:else if $currentMode === "eyes"}<Eyes />
       {:else if $currentMode === "tidy"}<Tidy />
       {:else if $currentMode === "ideas"}<Ideas />
+      {:else if $currentMode === "invaders"}<Invaders />
+      {:else if $currentMode === "dash"}<Dash />
       {/if}
     </div>
   {/if}
@@ -481,7 +498,19 @@
     width: 100%;
     margin-top: 4px;
   }
+  /* both games (last two children) take full width */
+  .clouds-grid > *:nth-last-child(1),
+  .clouds-grid > *:nth-last-child(2) {
+    grid-column: span 2;
+  }
   .emoji {
     font-size: 16px;
+  }
+  .best {
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.8;
+    letter-spacing: 0.4px;
   }
 </style>

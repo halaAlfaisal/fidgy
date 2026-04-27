@@ -5,13 +5,15 @@
     tint?: string;
     delay?: number;
     big?: boolean;
+    dark?: boolean;
   }
-  let { children, onclick, tint = "#ffffff", delay = 0, big = false }: Props = $props();
+  let { children, onclick, tint = "#ffffff", delay = 0, big = false, dark = false }: Props = $props();
 </script>
 
 <button
   class="cloud"
   class:big
+  class:dark
   style:--tint={tint}
   style:animation-delay="{delay}ms"
   onclick={onclick}
@@ -44,6 +46,15 @@
   .cloud.big {
     padding: 16px 20px;
     font-size: 14px;
+  }
+
+  /* dark-tinted clouds (e.g. invaders): flip text to white */
+  .cloud.dark { color: #fff; }
+  .cloud.dark .cloud-bg {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 6px 18px -6px rgba(40, 50, 80, 0.35),
+      inset 0 -3px 0 rgba(255, 255, 255, 0.05);
   }
 
   .cloud-bg {

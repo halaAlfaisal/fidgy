@@ -73,6 +73,8 @@ A button-tap menu of things to keep you sane while Claude works:
 | 👀 **eyes** | 20-20-20 rule, palming, near-far focus. For when you've been staring too long. |
 | 🧹 **tidy** | "Wipe down your monitor." "Make your bed." One small thing at a time. Hit ✓ done and Fidgy gets heart eyes. |
 | 💡 **ideas** | Stash a thought. Goes to localStorage. Won't bother you. |
+| 👾 **invaders** | A tiny Space Invaders. ←/→ to move, space to shoot. Clear all aliens before they reach you. Each cleared wave makes the next harder. |
+| 🏃 **dash** | A Chrome-dino style endless runner. Space/↑ to jump, hold ↓ to kneel. Avoid cacti, duck under birds, score grows over time. |
 
 ---
 
